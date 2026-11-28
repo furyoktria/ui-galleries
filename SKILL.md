@@ -52,6 +52,20 @@ find.py --source footer --facets --limit 60
 `--tag` is AND. `--any` is OR. `--q` is a substring search over name, URLs and
 tags. Add `--json` for machine output.
 
+Without other options, the result is the first 25 items by name. For a design
+task, that gives you only names that start with A. Use one of these:
+
+```bash
+# The most recent additions (footer and hero have dates)
+find.py --source footer --tag dark --sort newest --limit 8
+# A random spread across the full result
+find.py --source hero --sample --limit 8
+```
+
+If a search finds nothing, read the `Hint:` lines (`hints` in JSON). They name
+the nearest real tag for a tag that does not exist, or show how many items you
+get when you remove one tag. Use the hint. Do not guess a new tag.
+
 ## Sources and facets
 
 | Source key | Site | What it holds | Main facets |

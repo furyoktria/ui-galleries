@@ -90,6 +90,50 @@ for label, args, min_n in briefs:
     random.seed(label)
     sampled += random.sample(res["items"], min(2, len(res["items"])))
 
+# An empty result must say why, and the reason must be true.
+res = q("--source", "footer", "--tag", "dark", "--tag", "fintech")
+hint = " ".join(res["hints"])
+check("wrong tag 'fintech': no items, and the hint names the real tag 'finance'",
+      res["total"] == 0 and "no tag 'fintech'" in hint and "finance" in hint, hint)
+fixed = q("--source", "footer", "--tag", "dark", "--tag", "finance")
+check("the tag from the hint gives results", fixed["total"] >= 3, f"{fixed['total']} hits")
+for typed, real, src in (("megamenu", "mega-menu", "navbar"), ("e-commerce", "ecommerce", "cta"),
+                         ("threejs", "three-js", "scrolltide"), ("minimalist", "minimal", "footer")):
+    res = q("--source", src, "--tag", typed)
+    check(f"'{typed}' in {src} points to '{real}'", any(real + " (" in h for h in res["hints"]), str(res["hints"]))
+
+# Too many tags: each "without X: n" line must equal a real query without X.
+over = ["dark", "finance", "bento-box", "3d"]
+res = q("--source", "footer", *[x for t in over for x in ("--tag", t)])
+check("over-constrained brief returns nothing and gives one hint per removable tag",
+      res["total"] == 0 and res["hints"] and all(h.startswith("without '") for h in res["hints"]), str(res["hints"]))
+for h in res["hints"]:
+    tag, n = h.split("'")[1], int(h.split(": ")[1].split()[0])
+    real = q("--source", "footer", *[x for t in over if t != tag for x in ("--tag", t)])["total"]
+    check(f"hint \"{h}\" is true", real == n, f"query without it: {real}")
+check("a search with results has no hints", q("--source", "footer", "--tag", "dark")["hints"] == [])
+
+# Newest first, and a repeatable random sample (not always the names that start with A).
+res = q("--source", "footer", "--tag", "dark", "--sort", "newest")
+dates = [i["date_added"] for i in res["items"]]
+check("--sort newest: every footer item has an ISO date, newest first",
+      all(dates) and dates == sorted(dates, reverse=True) and dates[0] > dates[-1], f"{dates[0]} .. {dates[-1]}")
+res = q("--source", "navbar", "--sort", "newest")
+check("--sort newest on a source with no dates says so", any("no date" in h for h in res["hints"]), str(res["hints"]))
+
+
+def names(*args):
+    out = subprocess.run(find + list(args) + ["--json"], capture_output=True, text=True)
+    return [i["name"] for i in json.loads(out.stdout)["items"]]
+
+
+first = names("--source", "hero", "--limit", "8")
+s1 = names("--source", "hero", "--limit", "8", "--sample", "--seed", "11")
+s2 = names("--source", "hero", "--limit", "8", "--sample", "--seed", "11")
+s3 = names("--source", "hero", "--limit", "8", "--sample", "--seed", "12")
+check("--sample --seed is repeatable", s1 == s2 and len(s1) == 8)
+check("--sample differs from the first 8 and from another seed", s1 != first and s1 != s3, ", ".join(s1[:3]))
+
 # Live web: the references must lead somewhere real.
 live_ok = 0
 rows_out = []

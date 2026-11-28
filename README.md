@@ -45,6 +45,24 @@ python3 scripts/find.py --source cta --tag pricing --tag dark
 python3 scripts/find.py --source scrolltide --kind shader
 python3 scripts/find.py --source 3dicons --q wallet
 python3 scripts/find.py --source footer --facets --limit 60
+python3 scripts/find.py --source footer --tag dark --sort newest --limit 8
+python3 scripts/find.py --source hero --sample --limit 8
+```
+
+A search with no result says why, so an agent does not guess again:
+
+```
+$ python3 scripts/find.py --source footer --tag dark --tag fintech
+0 match(es), showing 0
+
+Hint: no tag 'fintech' in these sources. Nearest: finance (36)
+
+$ python3 scripts/find.py --source footer --tag dark --tag finance --tag bento-box --tag 3d
+0 match(es), showing 0
+
+Hint: without 'finance': 1 match(es)
+Hint: without 'bento-box': 1 match(es)
+Hint: without '3d': 1 match(es)
 ```
 
 Python 3.8+ only, no dependencies.
