@@ -1,8 +1,8 @@
 # E2E report
 
-- When: 2026-10-30 11:02:36 WIB
+- When: 2026-11-28 13:10:15 WIB
 - Repo: https://github.com/furyoktria/ui-galleries
-- Result: PASS (51/51 checks)
+- Result: PASS (66/66 checks)
 
 | check | result | detail |
 |---|---|---|
@@ -54,6 +54,21 @@
 | brief 'hero sections, keyword 'ai'': every hit carries the AND tags | pass | [] |
 | brief 'cross-source: anything tagged finance' returns >= 5 | pass | 97 hits |
 | brief 'cross-source: anything tagged finance': every hit carries the AND tags | pass | [] |
+| wrong tag 'fintech': no items, and the hint names the real tag 'finance' | pass | no tag 'fintech' in these sources. Nearest: finance (36) |
+| the tag from the hint gives results | pass | 9 hits |
+| 'megamenu' in navbar points to 'mega-menu' | pass | ["no tag 'megamenu' in these sources. Nearest: mega-menu (133)"] |
+| 'e-commerce' in cta points to 'ecommerce' | pass | ["no tag 'e-commerce' in these sources. Nearest: ecommerce (65)"] |
+| 'threejs' in scrolltide points to 'three-js' | pass | ["no tag 'threejs' in these sources. Nearest: three-js (8), three (7)"] |
+| 'minimalist' in footer points to 'minimal' | pass | ["no tag 'minimalist' in these sources. Nearest: minimal (341)"] |
+| over-constrained brief returns nothing and gives one hint per removable tag | pass | ["without 'finance': 1 match(es)", "without 'bento-box': 1 match(es)", "without '3d': 1 match(es)"] |
+| hint "without 'finance': 1 match(es)" is true | pass | query without it: 1 |
+| hint "without 'bento-box': 1 match(es)" is true | pass | query without it: 1 |
+| hint "without '3d': 1 match(es)" is true | pass | query without it: 1 |
+| a search with results has no hints | pass |  |
+| --sort newest: every footer item has an ISO date, newest first | pass | 2026-10-08 .. 2023-09-30 |
+| --sort newest on a source with no dates says so | pass | ['--sort newest has no effect: these sources give no date'] |
+| --sample --seed is repeatable | pass |  |
+| --sample differs from the first 8 and from another seed | pass | Framer Configurator, Frameship, Smart2start |
 | sampled gallery pages respond 2xx/3xx | pass | 16/16 |
 | sampled live sites mostly respond (>= 70%) | pass | 9/10 |
 | liquid-glass is MIT on npm | pass | 0.1.1 |

@@ -1,5 +1,5 @@
 {
- "when": "2026-10-30 11:02:36 WIB",
+ "when": "2026-11-28 13:10:15 WIB",
  "repo": "https://github.com/furyoktria/ui-galleries",
  "results": [
   {
@@ -241,6 +241,81 @@
    "check": "brief 'cross-source: anything tagged finance': every hit carries the AND tags",
    "ok": true,
    "detail": "[]"
+  },
+  {
+   "check": "wrong tag 'fintech': no items, and the hint names the real tag 'finance'",
+   "ok": true,
+   "detail": "no tag 'fintech' in these sources. Nearest: finance (36)"
+  },
+  {
+   "check": "the tag from the hint gives results",
+   "ok": true,
+   "detail": "9 hits"
+  },
+  {
+   "check": "'megamenu' in navbar points to 'mega-menu'",
+   "ok": true,
+   "detail": "[\"no tag 'megamenu' in these sources. Nearest: mega-menu (133)\"]"
+  },
+  {
+   "check": "'e-commerce' in cta points to 'ecommerce'",
+   "ok": true,
+   "detail": "[\"no tag 'e-commerce' in these sources. Nearest: ecommerce (65)\"]"
+  },
+  {
+   "check": "'threejs' in scrolltide points to 'three-js'",
+   "ok": true,
+   "detail": "[\"no tag 'threejs' in these sources. Nearest: three-js (8), three (7)\"]"
+  },
+  {
+   "check": "'minimalist' in footer points to 'minimal'",
+   "ok": true,
+   "detail": "[\"no tag 'minimalist' in these sources. Nearest: minimal (341)\"]"
+  },
+  {
+   "check": "over-constrained brief returns nothing and gives one hint per removable tag",
+   "ok": true,
+   "detail": "[\"without 'finance': 1 match(es)\", \"without 'bento-box': 1 match(es)\", \"without '3d': 1 match(es)\"]"
+  },
+  {
+   "check": "hint \"without 'finance': 1 match(es)\" is true",
+   "ok": true,
+   "detail": "query without it: 1"
+  },
+  {
+   "check": "hint \"without 'bento-box': 1 match(es)\" is true",
+   "ok": true,
+   "detail": "query without it: 1"
+  },
+  {
+   "check": "hint \"without '3d': 1 match(es)\" is true",
+   "ok": true,
+   "detail": "query without it: 1"
+  },
+  {
+   "check": "a search with results has no hints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "--sort newest: every footer item has an ISO date, newest first",
+   "ok": true,
+   "detail": "2026-10-08 .. 2023-09-30"
+  },
+  {
+   "check": "--sort newest on a source with no dates says so",
+   "ok": true,
+   "detail": "['--sort newest has no effect: these sources give no date']"
+  },
+  {
+   "check": "--sample --seed is repeatable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "--sample differs from the first 8 and from another seed",
+   "ok": true,
+   "detail": "Framer Configurator, Frameship, Smart2start"
   },
   {
    "check": "sampled gallery pages respond 2xx/3xx",
